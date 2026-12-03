@@ -50,13 +50,22 @@
                                 </div>
                             @endif
 
-                            <div class="d-flex gap-2 mt-auto">
+                            <div class="d-flex flex-wrap gap-2 mt-auto">
                                 <a href="{{ route('articles.show', $article) }}" class="btn btn-sm btn-outline-primary">
                                     Leggi
                                 </a>
                                 <a href="{{ route('articles.edit', $article) }}" class="btn btn-sm btn-outline-secondary">
                                     Modifica
                                 </a>
+                                @auth
+                                    <form action="{{ route('articles.destroy', $article) }}" method="POST" class="d-inline" onsubmit="return confirm('Vuoi davvero eliminare questo articolo?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            Elimina
+                                        </button>
+                                    </form>
+                                @endauth
                             </div>
                         </div>
                     </div>

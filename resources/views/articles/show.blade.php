@@ -35,9 +35,20 @@
                         <a href="{{ route('articles.index') }}" class="btn btn-outline-secondary">
                             &larr; Tutti gli articoli
                         </a>
-                        <a href="{{ route('articles.edit', $article) }}" class="btn btn-primary">
-                            Modifica articolo
-                        </a>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{{ route('articles.edit', $article) }}" class="btn btn-primary">
+                                Modifica articolo
+                            </a>
+                            @auth
+                                <form action="{{ route('articles.destroy', $article) }}" method="POST" class="d-inline" onsubmit="return confirm('Vuoi davvero eliminare questo articolo?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger">
+                                        Elimina articolo
+                                    </button>
+                                </form>
+                            @endauth
+                        </div>
                     </div>
                 </div>
             </div>
